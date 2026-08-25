@@ -1,0 +1,22 @@
+import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
+
+export function Container({ children, className }: { children: ReactNode; className?: string }) {
+  return <div className={cn("container-shell", className)}>{children}</div>;
+}
+
+export function Section({
+  children,
+  className,
+  id,
+}: {
+  children: ReactNode;
+  className?: string;
+  id?: string;
+}) {
+  return (
+    <section id={id} className={cn("section-y", className)}>
+      <Container>{children}</Container>
+    </section>
+  );
+}
